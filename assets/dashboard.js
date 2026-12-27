@@ -129,7 +129,7 @@
       old: fOld.value ? Number(fOld.value) : null,
       desc: fDesc.value.trim(),
       specs: [],
-      img: pendingImg || 'assets/img/p1.jpg'
+      img: pendingImg || 'assets/img/p1s.jpg'
     };
     if (!item.name || !item.price) { toast('اكتب اسم وسعر المنتج'); return; }
 
