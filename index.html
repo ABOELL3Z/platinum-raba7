@@ -3,102 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بلاتينيوم رباح | Platinum Raba7 — أدوات مطبخ وأواني منزلية</title>
-<meta name="description" content="بلاتينيوم رباح — حلل استانلس وألومنيوم وصواني وأدوات مطبخ. نسخة تجريبية للعرض.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161a1f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23c79a4e' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<title>بلاتينيوم رباح | Platinum Raba7 — حلل وصواني وأدوات مطبخ</title>
+<meta name="description" content="بلاتينيوم رباح — حلل استانلس وألومنيوم وصواني وأدوات مطبخ بأسعار الجملة. نسخة تجريبية للعرض.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181d'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23c79a4e' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<div class="demo-bar">نسخة تجريبية — المتجر ده للعرض بس. مفيش بيع ولا دفع ولا شحن حقيقي. <strong>الأسعار تقديرية.</strong></div>
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-demo">نسخة تجريبية — للعرض بس، مفيش بيع ولا دفع</span>
+    <div class="tb-links">
+      <a href="#products">المنتجات</a>
+      <a href="dashboard.html">لوحة التحكم</a>
+      <a href="#about">عن المتجر</a>
+    </div>
+  </div>
+</div>
 
-<header class="site-head">
-  <div class="wrap head-inner">
+<header class="masthead">
+  <div class="wrap mast-row">
     <a class="brand" href="index.html">
       <span class="brand-mark">P</span>
       <span class="brand-text"><b>Platinum Raba7</b><span>بلاتينيوم رباح</span></span>
     </a>
-    <nav class="nav">
-      <a href="#products">المنتجات</a>
-      <a href="#about">عن المتجر</a>
-      <a href="dashboard.html">لوحة التحكم</a>
-    </nav>
-    <div class="head-tools">
-      <div class="search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="دوّر على منتج…" aria-label="بحث">
-      </div>
-      <button class="icon-btn" id="cartBtn" aria-label="السلة">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h2l2.2 11h9.6L20 8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
+    <form class="searchbar" id="searchForm" role="search">
+      <select aria-label="القسم">
+        <option>كل الأقسام</option>
+        <option>حلل استانلس</option>
+        <option>ألومنيوم</option>
+        <option>صواني</option>
+      </select>
+      <input id="search" type="search" placeholder="دوّر على طقم حلل، صينية، طاسة…" aria-label="بحث">
+      <button type="submit" aria-label="ابحث">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+    </form>
+    <div class="mast-actions">
+      <a class="act" href="dashboard.html">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c.8-3.6 3.9-5.6 7.5-5.6s6.7 2 7.5 5.6"/></svg>
+        <span class="act-txt"><small>لوحة التحكم</small><b>حسابي</b></span>
+      </a>
+      <button class="act" id="cartBtn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h2l2.2 11h9.6L20 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+        <span class="act-txt"><small>السلة</small><b>الطلب</b></span>
+        <span class="cart-badge" id="cartCount">0</span>
       </button>
     </div>
   </div>
+  <nav class="catnav">
+    <div class="wrap">
+      <a href="#products" class="hot">عروض النهاردة</a>
+      <a href="#products" data-jump="حلل استانلس">حلل استانلس</a>
+      <a href="#products" data-jump="ألومنيوم">ألومنيوم</a>
+      <a href="#products" data-jump="صواني">صواني</a>
+      <a href="#products">كل المنتجات</a>
+      <a href="#about">عن المتجر</a>
+    </div>
+  </nav>
 </header>
 
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">أواني تستحمل الشغل</span>
-      <h1>مطبخك يستاهل <em>بلاتينيوم</em></h1>
-      <p>حلل استانلس وألومنيوم وصواني بمقاسات مختلفة، مختارة واحدة واحدة. كل قطعة بتوصل مغلفة، والاستبدال متاح لو فيها أي عيب.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#products">اتفرج على المنتجات</a>
-        <a class="btn btn-ghost" href="#about">المتجر بيشتغل إزاي؟</a>
+    <div class="slider" id="slider">
+      <div class="track" id="track">
+        <article class="slide">
+          <img src="assets/img/p1.jpg" alt="طقم حلل استانلس ٧ قطع">
+          <div class="slide-copy">
+            <span class="kicker">عرض الأسبوع</span>
+            <h2>طقم حلل استانلس ٧ قطع<br>بخصم 13%</h2>
+            <p>غطيان محكمة وإيد معزولة، مقاسات من ١٦ لـ ٢٨ سم. مناسب للاستخدام اليومي والمناسبات.</p>
+            <div class="slide-price"><b>4,250 ج.م</b><s>4,900 ج.م</s><span>-13%</span></div>
+            <button class="btn btn-light" data-add="p1">أضف للسلة</button>
+          </div>
+        </article>
+        <article class="slide">
+          <img src="assets/img/p3.jpg" alt="طقم ألومنيوم الدهان">
+          <div class="slide-copy">
+            <span class="kicker">ألومنيوم الدهان</span>
+            <h2>طقم ألومنيوم ١٠ قطع<br>مغلف قطعة قطعة</h2>
+            <p>خفيف على الإيد ومقاسات مختلفة مع أغطية. الاختيار العملي لمطبخ بيطبخ كل يوم.</p>
+            <div class="slide-price"><b>1,890 ج.م</b><s>2,300 ج.م</s><span>-18%</span></div>
+            <button class="btn btn-light" data-add="p3">أضف للسلة</button>
+          </div>
+        </article>
+        <article class="slide">
+          <img src="assets/img/p6.jpg" alt="صواني ألومنيوم">
+          <div class="slide-copy">
+            <span class="kicker">صواني الفرن</span>
+            <h2>صواني ألومنيوم بسماكة عالية<br>مش بتلتوي</h2>
+            <p>مقاسات ٤٠ و٤٥ سم، حرف مرفوع وسطح مستوي. تنفع للفرن والتقديم على السفرة.</p>
+            <div class="slide-price"><b>295 ج.م</b><span>متوفر</span></div>
+            <button class="btn btn-light" data-add="p6">أضف للسلة</button>
+          </div>
+        </article>
+        <article class="slide">
+          <img src="assets/img/p2.jpg" alt="طقم حلل ٣ قطع">
+          <div class="slide-copy">
+            <span class="kicker">بداية مطبخ</span>
+            <h2>طقم ٣ حلل استانلس<br>قاعدة مضغوطة</h2>
+            <p>تلات مقاسات بغطيان شفافة، توزيع حرارة متساوي على السطح كله.</p>
+            <div class="slide-price"><b>2,150 ج.م</b><s>2,600 ج.م</s><span>-17%</span></div>
+            <button class="btn btn-light" data-add="p2">أضف للسلة</button>
+          </div>
+        </article>
       </div>
+      <button class="slider-arrow prev" id="prevBtn" aria-label="السابق">›</button>
+      <button class="slider-arrow next" id="nextBtn" aria-label="التالي">‹</button>
+      <div class="dots" id="dots"></div>
     </div>
-    <div class="hero-figure">
-      <img src="assets/img/p1.jpg" alt="طقم حلل استانلس">
-      <div class="hero-tag"><b>طقم حلل ٧ قطع</b><span>استانلس 18/10 بغطيان</span></div>
+
+    <aside class="side-offers">
+      <div class="offer">
+        <h3>خصم على أول طلب</h3>
+        <p>١٠٪ على أي طقم حلل — العرض للعرض بس في النسخة التجريبية.</p>
+        <a href="#products">اتفرج على الأطقم</a>
+      </div>
+      <div class="offer dark">
+        <h3>لوحة التحكم</h3>
+        <p>ضيف منتجك بنفسك وظهر في المتجر على طول.</p>
+        <a href="dashboard.html">افتح اللوحة</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="cat-tiles">
+      <a class="tile" href="#products" data-jump="حلل استانلس"><img src="assets/img/p1.jpg" alt=""><b>حلل استانلس</b><span>أطقم ومقاسات</span></a>
+      <a class="tile" href="#products" data-jump="ألومنيوم"><img src="assets/img/p3.jpg" alt=""><b>ألومنيوم</b><span>دهان وخامات</span></a>
+      <a class="tile" href="#products" data-jump="صواني"><img src="assets/img/p4.jpg" alt=""><b>صواني</b><span>فرن وتقديم</span></a>
+      <a class="tile" href="#products" data-jump="حلل استانلس"><img src="assets/img/p2.jpg" alt=""><b>أطقم</b><span>٣ و٧ قطع</span></a>
+      <a class="tile" href="#products"><img src="assets/img/p5.jpg" alt=""><b>زبديات</b><span>خلط وعجن</span></a>
+      <a class="tile" href="#products"><img src="assets/img/p7.jpg" alt=""><b>طواسات</b><span>قواعد مزدوجة</span></a>
     </div>
   </div>
 </section>
 
-<div class="strip">
-  <div class="wrap strip-grid">
-    <div class="strip-item">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-      <div><b>استبدال خلال ١٤ يوم</b><span>لو فيه أي عيب في القطعة</span></div>
+<section class="deals-wrap">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>عروض عليها خصم</h2>
+        <p>الأسعار قبل الخصم محسوبة كنموذج عرض</p>
+      </div>
+      <a class="sec-link" href="#products">كل المنتجات ←</a>
     </div>
-    <div class="strip-item">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
-      <div><b>توصيل لكل المحافظات</b><span>الدفع عند الاستلام</span></div>
-    </div>
-    <div class="strip-item">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <div><b>رد على الواتساب</b><span>من ١٠ الصبح لـ ١٠ بالليل</span></div>
-    </div>
-    <div class="strip-item">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
-      <div><b>معاينة قبل الاستلام</b><span>تفتح الشنطة وتشوف القطعة</span></div>
-    </div>
+    <div class="deal-rail" id="dealRail"></div>
   </div>
-</div>
+</section>
 
 <section id="products">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2>المنتجات</h2>
-        <p><span id="resultCount">٧ منتج</span> — كل الأسعار بالجنيه المصري</p>
+        <h2>كل المنتجات</h2>
+        <p><span id="resultCount">7</span> منتج — الأسعار بالجنيه المصري</p>
       </div>
-      <div class="chips" id="chips"></div>
+      <div class="filters" id="chips"></div>
     </div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<section id="about" style="padding-top:0">
+<section class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div><b>استبدال خلال ١٤ يوم</b><span>لو فيه أي عيب في القطعة</span></div>
+    </div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>
+      <div><b>توصيل لكل المحافظات</b><span>الدفع عند الاستلام</span></div>
+    </div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg>
+      <div><b>معاينة قبل الاستلام</b><span>تفتح الشنطة وتشوف القطعة</span></div>
+    </div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div><b>رد سريع</b><span>من ١٠ الصبح لـ ١٠ بالليل</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
   <div class="wrap">
-    <div class="panel" style="display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center">
+    <div class="about-box">
       <div>
-        <h2 style="margin-top:0">عن بلاتينيوم رباح</h2>
-        <p style="color:var(--ink-2);font-size:15.5px;margin:0 0 10px">المتجر ده معمول كنموذج عرض: بيوري شكل المتجر النهائي، وفيه لوحة تحكم تقدر تضيف منها منتجات وتعدلها وتشيلها، والتغيير بيظهر في المتجر على طول.</p>
-        <p style="color:var(--ink-2);font-size:15.5px;margin:0">مفيش بوابة دفع ولا شحن ولا حسابات عملاء — السلة بتتحفظ في المتصفح بس، ومش بتبعت أي حاجة لأي حد.</p>
+        <h2>عن بلاتينيوم رباح</h2>
+        <p>متجر أواني منزلية وأدوات مطبخ: حلل استانلس، ألومنيوم، وصواني بمقاسات مختلفة، مختارة واحدة واحدة وبتوصل مغلفة.</p>
+        <p>الصفحة دي نسخة تجريبية لعرض شكل المتجر النهائي. فيها لوحة تحكم تقدر تضيف منها منتجات وتعدلها وتشيلها، والتغيير بيظهر في المتجر على طول.</p>
       </div>
-      <div style="background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:18px">
-        <b style="display:block;margin-bottom:6px">عندك منتج تحبه؟</b>
-        <p style="margin:0 0 12px;font-size:14px;color:var(--muted)">افتح لوحة التحكم وأضفه في ثانية.</p>
+      <div class="about-side">
+        <b style="display:block;margin-bottom:6px">مفيش بيع حقيقي</b>
+        <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted)">مفيش بوابة دفع ولا شحن ولا حسابات عملاء. السلة بتتحفظ في المتصفح بس ومش بتبعت لأي حد.</p>
         <a class="btn btn-primary" href="dashboard.html" style="width:100%;justify-content:center">افتح لوحة التحكم</a>
       </div>
     </div>
@@ -110,27 +210,37 @@
     <div class="foot-grid">
       <div>
         <div class="foot-brand">Platinum Raba7</div>
-        <p>بلاتينيوم رباح — أدوات مطبخ وأواني منزلية. نسخة تجريبية للعرض فقط، الأسعار والمنتجات تقديرية.</p>
+        <p>بلاتينيوم رباح — أواني منزلية وأدوات مطبخ. نسخة تجريبية للعرض، والمنتجات والأسعار تقديرية.</p>
+        <div class="pays"><span class="pay">الدفع عند الاستلام</span><span class="pay">فودافون كاش</span><span class="pay">انستاباي</span></div>
       </div>
       <div>
         <h4>المتجر</h4>
         <ul>
           <li><a href="#products">كل المنتجات</a></li>
+          <li><a href="#products">عروض</a></li>
           <li><a href="dashboard.html">لوحة التحكم</a></li>
         </ul>
       </div>
       <div>
-        <h4>ملاحظة</h4>
+        <h4>خدمة العملاء</h4>
         <ul>
-          <li>مفيش بيع حقيقي</li>
-          <li>مفيش دفع أونلاين</li>
-          <li>البيانات محفوظة في متصفحك</li>
+          <li><a href="#about">الاستبدال والاسترجاع</a></li>
+          <li><a href="#about">الشحن والتوصيل</a></li>
+          <li><a href="#about">طرق الدفع</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>سياسات</h4>
+        <ul>
+          <li><a href="#about">سياسة الخصوصية</a></li>
+          <li><a href="#about">شروط الاستخدام</a></li>
+          <li><a href="#about">عن المتجر</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 بلاتينيوم رباح — نموذج عرض</span>
-      <span>صُمم كنموذج تجريبي</span>
+      <span>مفيش بيع حقيقي · البيانات محفوظة في متصفحك</span>
     </div>
   </div>
 </footer>
