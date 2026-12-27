@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إتمام الطلب | زانوسي الدهان</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body data-page="checkout">
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="cart.html">السلة</a> ‹ <span>إتمام الطلب</span></div>
+  <div class="page-head"><h1>إتمام الطلب</h1><p>اكتب بيانات التوصيل — الدفع عند الاستلام</p></div>
+  <form class="cart-layout" id="co-form">
+    <div>
+      <div class="panel">
+        <h3>بيانات المستلم</h3>
+        <div class="f2">
+          <div class="field"><label for="f-name">الاسم بالكامل *</label><input id="f-name" required placeholder="مثال: محمود أحمد"></div>
+          <div class="field"><label for="f-phone">رقم الموبايل *</label><input id="f-phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        </div>
+        <div class="field">
+          <label for="gov">المحافظة *</label>
+          <select id="gov" required></select>
+          <div class="govinfo" id="gov-info"></div>
+        </div>
+        <div class="field"><label for="f-addr">العنوان بالتفصيل *</label>
+          <textarea id="f-addr" rows="3" required placeholder="الحي / الشارع / رقم العمارة / الدور / علامة مميزة"></textarea>
+        </div>
+        <div class="field"><label for="f-notes">ملاحظات للتوصيل (اختياري)</label>
+          <textarea id="f-notes" rows="2" placeholder="وقت التوصيل المناسب، رقم بديل…"></textarea>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>طريقة الدفع</h3>
+        <label class="radio on"><input type="radio" name="pay" checked> الدفع عند الاستلام (كاش)</label>
+        <label class="radio" style="margin-top:8px;opacity:.65"><input type="radio" name="pay" disabled> فودافون كاش / انستاباي (غير متاح في الديمو)</label>
+        <div class="notice" style="margin-top:12px">🔔 المتجر ده <b>نسخة تجريبية (Demo)</b>. مفيش أي مبلغ بيتحصل ولا شحن فعلي بيتم. الطلب بيتسجل في متصفحك وبيظهر في لوحة التحكم على نفس الجهاز.</div>
+      </div>
+    </div>
+    <div class="sum" id="sum"></div>
+  </form>
+</main>
+<div id="site-footer" class="footer"></div>
+<script src="assets/store.js?v=3"></script>
+<script src="assets/shop.js?v=3"></script>
+</body>
+</html>
