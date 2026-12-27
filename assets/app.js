@@ -7,14 +7,53 @@
   var grid = document.getElementById('grid');
   var chips = document.getElementById('chips');
   var searchInput = document.getElementById('search');
-  var cartBtn = document.getElementById('cartBtn');
   var cartCount = document.getElementById('cartCount');
   var drawer = document.getElementById('drawer');
   var drawerBody = document.getElementById('drawerBody');
   var drawerTotal = document.getElementById('drawerTotal');
   var modal = document.getElementById('modal');
   var modalBody = document.getElementById('modalBody');
+  var dealRail = document.getElementById('dealRail');
 
+  /* ---------- slider ---------- */
+  var track = document.getElementById('track');
+  var slides = track ? track.children.length : 0;
+  var idx = 0;
+  var timer = null;
+  var dots = document.getElementById('dots');
+
+  function go(i) {
+    if (!slides) return;
+    idx = (i + slides) % slides;
+    track.style.transform = 'translateX(' + (idx * 100) + '%)';
+    Array.prototype.forEach.call(dots.children, function (d, k) {
+      d.classList.toggle('on', k === idx);
+    });
+  }
+
+  function autoplay() {
+    clearInterval(timer);
+    timer = setInterval(function () { go(idx + 1); }, 6000);
+  }
+
+  if (slides) {
+    for (var i = 0; i < slides; i++) {
+      var b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' on' : '');
+      b.setAttribute('aria-label', 'شريحة ' + (i + 1));
+      b.addEventListener('click', function (n) { return function () { go(n); autoplay(); }; }(i));
+      dots.appendChild(b);
+    }
+    document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); autoplay(); });
+    document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); autoplay(); });
+    var sliderEl = document.getElementById('slider');
+    sliderEl.addEventListener('mouseenter', function () { clearInterval(timer); });
+    sliderEl.addEventListener('mouseleave', autoplay);
+    go(0);
+    autoplay();
+  }
+
+  /* ---------- helpers ---------- */
   function discount(p) {
     if (!p.old || p.old <= p.price) return 0;
     return Math.round((1 - p.price / p.old) * 100);
@@ -47,13 +86,29 @@
     '</article>';
   }
 
+  function renderDeals() {
+    if (!dealRail) return;
+    var deals = products.filter(function (p) { return p.old && p.old > p.price; })
+      .sort(function (a, b) { return discount(b) - discount(a); }).slice(0, 6);
+    dealRail.innerHTML = deals.map(function (p) {
+      return '<div class="deal-card">' +
+        '<div data-open="' + prEsc(p.id) + '" style="cursor:pointer"><img src="' + prEsc(p.img) + '" alt="' + prEsc(p.name) + '" loading="lazy"></div>' +
+        '<div class="deal-body">' +
+          '<h4>' + prEsc(p.name) + '</h4>' +
+          '<div class="deal-price"><b>' + prMoney(p.price) + '</b><s>' + prMoney(p.old) + '</s></div>' +
+          '<button class="add" data-add="' + prEsc(p.id) + '">أضف للسلة</button>' +
+        '</div>' +
+      '</div>';
+    }).join('') || '<p style="color:var(--muted);font-size:14px">مفيش عروض حاليًا.</p>';
+  }
+
   function render() {
     var list = visible();
     grid.innerHTML = list.length
       ? list.map(cardHTML).join('')
       : '<div class="empty">مفيش منتجات بالاسم ده. جرّب كلمة تانية.</div>';
-    var countEl = document.getElementById('resultCount');
-    if (countEl) countEl.textContent = list.length + ' منتج';
+    var c = document.getElementById('resultCount');
+    if (c) c.textContent = list.length;
   }
 
   function renderChips() {
@@ -65,16 +120,17 @@
   function openModal(id) {
     var p = products.find(function (x) { return x.id === id; });
     if (!p) return;
+    var d = discount(p);
     modalBody.innerHTML =
       '<img src="' + prEsc(p.img) + '" alt="' + prEsc(p.name) + '">' +
       '<div class="modal-info">' +
-        '<span class="eyebrow">' + prEsc(p.cat) + '</span>' +
+        '<span class="tag-eyebrow">' + prEsc(p.cat) + '</span>' +
         '<h3>' + prEsc(p.name) + '</h3>' +
         '<div class="price-row"><span class="price">' + prMoney(p.price) + '</span>' +
-          (p.old && p.old > p.price ? '<span class="was">' + prMoney(p.old) + '</span>' : '') + '</div>' +
+          (p.old && p.old > p.price ? '<span class="was">' + prMoney(p.old) + '</span><span class="badge" style="position:static">-' + d + '%</span>' : '') + '</div>' +
         '<p class="desc">' + prEsc(p.desc || '') + '</p>' +
         '<div class="spec">' + (p.specs || []).map(function (s) { return '<span>' + prEsc(s) + '</span>'; }).join('') + '</div>' +
-        '<button class="btn btn-primary" data-add="' + prEsc(p.id) + '" style="margin-top:6px;justify-content:center">أضف للسلة</button>' +
+        '<button class="btn btn-primary" data-add="' + prEsc(p.id) + '" style="margin-top:4px;justify-content:center">أضف للسلة</button>' +
         '<p class="note">نسخة تجريبية — الطلب مش هيتنفذ ومفيش دفع.</p>' +
       '</div>';
     modal.classList.add('open');
@@ -109,7 +165,7 @@
           '<button class="ci-remove" data-remove="' + prEsc(p.id) + '">شيل من السلة</button>' +
         '</div>' +
       '</div>';
-    }).join('') : '<p style="color:var(--muted);font-size:14px;padding:20px 0">السلة فاضية. اختار من المنتجات اللي فوق.</p>';
+    }).join('') : '<p style="color:var(--muted);font-size:13.5px;padding:18px 0">السلة فاضية. اختار من المنتجات اللي فوق.</p>';
     drawerTotal.textContent = prMoney(total);
   }
 
@@ -124,6 +180,15 @@
   }
 
   document.addEventListener('click', function (e) {
+    var jump = e.target.closest('[data-jump]');
+    if (jump) {
+      e.preventDefault();
+      activeCat = jump.getAttribute('data-jump');
+      renderChips(); render();
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
     var open = e.target.closest('[data-open]');
     if (open) { e.preventDefault(); openModal(open.getAttribute('data-open')); return; }
 
@@ -151,14 +216,22 @@
     }
   });
 
-  cartBtn.addEventListener('click', function () { drawer.classList.add('open'); });
+  document.getElementById('cartBtn').addEventListener('click', function () { drawer.classList.add('open'); });
   document.getElementById('drawerClose').addEventListener('click', function () { drawer.classList.remove('open'); });
+
+  document.getElementById('searchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    term = searchInput.value.trim().toLowerCase();
+    render();
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  });
   searchInput.addEventListener('input', function () {
     term = searchInput.value.trim().toLowerCase();
     render();
   });
 
   renderChips();
+  renderDeals();
   render();
   renderCart();
 })();
