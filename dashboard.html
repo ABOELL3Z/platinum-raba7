@@ -7,6 +7,28 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=4">
+<style id="dash-mobile-fix">
+@media(max-width:1080px){
+  .dash{grid-template-columns:1fr;min-height:auto}
+  .side{flex-direction:row;align-items:center;padding:8px 10px;position:sticky;top:0;z-index:50;overflow:hidden;gap:6px}
+  .side .sbrand{border:0;padding:0 6px 0 0;flex:0 0 auto}
+  .side .sbrand img{width:30px;height:30px}
+  .side .sbrand b{font-size:12px}
+  .side .sbrand span{display:none}
+  .side nav{flex-direction:row;overflow-x:auto;padding:0;flex:1;scrollbar-width:none}
+  .side nav a{padding:8px 10px;font-size:12.5px;white-space:nowrap}
+  .side nav a i{display:none}
+  .side .sfoot{display:none}
+  .dash-main{padding:14px 12px 30px}
+  .dcard{overflow-x:auto}
+  table.dt{min-width:620px}
+  .dash-top{flex-wrap:wrap}
+  .dash-top .acts{margin-inline-start:0}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:11px}
+  .kpi .val{font-size:19px}
+}
+</style>
 </head>
 <body data-page="dashboard">
 <div class="dash">
